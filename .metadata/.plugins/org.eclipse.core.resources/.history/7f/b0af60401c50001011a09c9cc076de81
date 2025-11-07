@@ -1,0 +1,21 @@
+package Sandhai;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.decorators.WebDriverDecorator;
+
+public class sandhaiopen {
+	
+	
+	public static void main(String[]args) {
+		
+		ChromeDriver driver = new  ChromeDriver();
+		
+		driver.manage().window().fullscreen();
+		
+		driver.get("https://sandhai.skyraan.net/");
+		
+		driver.findElement(//[@id="root"]/nav/div[3]/div[1]/button[2]');
+		
+	}
+
+}

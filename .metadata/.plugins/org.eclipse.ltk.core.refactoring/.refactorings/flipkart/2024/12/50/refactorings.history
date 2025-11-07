@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;flipkart.loGin&apos; to &apos;MainPage&apos;&#x0D;&#x0A;- Original project: &apos;flipkart&apos;&#x0D;&#x0A;- Original element: &apos;flipkart.loGin&apos;&#x0D;&#x0A;- Renamed element: &apos;flipkart.MainPage&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;loGin&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;flipkart{loGin.java[loGin" matchStrategy="1" name="MainPage" qualified="false" references="true" similarDeclarations="false" stamp="1733914789868" textual="false" version="1.0"/>
+</session>

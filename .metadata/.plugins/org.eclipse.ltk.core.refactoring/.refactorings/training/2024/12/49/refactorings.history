@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;training.training.Integar&apos; to &apos;findelements_paths&apos;&#x0D;&#x0A;- Original project: &apos;training&apos;&#x0D;&#x0A;- Original element: &apos;training.training.Integar&apos;&#x0D;&#x0A;- Renamed element: &apos;training.training.findelements_paths&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;Integar&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;training.training{Integar.java[Integar" matchStrategy="1" name="findelements_paths" qualified="false" references="true" similarDeclarations="false" stamp="1733311273224" textual="false" version="1.0"/>
+</session>

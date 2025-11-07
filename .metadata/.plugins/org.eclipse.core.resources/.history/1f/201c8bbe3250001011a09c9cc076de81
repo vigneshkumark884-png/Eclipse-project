@@ -1,0 +1,147 @@
+package Sandhai;
+
+import java.time.Duration;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.decorators.WebDriverDecorator;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class sandhaiopen {
+	
+	
+	public static void main(String[]args) {
+		
+		ChromeDriver driver = new  ChromeDriver();
+		
+		driver.manage().window().fullscreen();
+		
+		driver.get("https://sandhai.skyraan.net/");
+		
+		
+		// Scroll from top to bottom after opening the page
+	        JavascriptExecutor js = (JavascriptExecutor) driver;
+	        js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
+	        
+	        
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+		
+        WebElement wishlist = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[2]"));
+        WebElement Chat = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[3]"));
+        WebElement Notification = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[4]"));
+     WebElement HomeButton = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[1]/div"));
+     WebElement Postbutton_holder = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[3]/div[1]/div"));
+        
+        wishlist.click();
+        
+        
+//        WebElement message = driver.findElement(By.xpath("//*[@id=\"root\"]/div[3]/div/p"));
+//        
+//        String favmessage =message.getText();
+        
+        
+        String favmessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"root\"]/div[3]/div/p"))).getText();
+        
+        
+
+        String Nodata_in_favorite ="No items in your wishlist yet. Start exploring and add your favorites!";
+
+      
+        if(favmessage.contentEquals(Nodata_in_favorite)) {
+        	
+        	Chat.click();
+        	
+        }else {
+        	System.out.println("Without login data is appeared");
+        	
+        }
+        
+      //  WebElement chatnodatamessage=driver.findElement(By.xpath("//*[@id=\"root\"]/div[3]/div/p"));
+      //  String chatnodatamessages = chatnodatamessage.getText();
+        
+        
+        
+        String chatnodatamessages  = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"root\"]/div[3]/div/p"))).getText();
+        
+       
+        String chatnodata = "You haven't chatted with anyone so far";
+        
+        
+        if(chatnodatamessages.contentEquals(chatnodata)) {
+        	Notification.click();
+        }else {
+        	System.out.println("Without login data is appeared");
+
+        }
+        
+        
+// WebElement notficationnodatamessage=driver.findElement(By.xpath("//*[@id=\"root\"]/div[3]/div/div/div/p"));
+//        
+//        String notfica_nodatamessages = notficationnodatamessage.getText();
+        String notfica_nodatamessages =wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"root\"]/div[3]/div/div/div/p"))).getText();
+             
+        String Notnodata = "Check back later for updates.";
+     
+        
+        if(notfica_nodatamessages.contentEquals(Notnodata)) {
+        	
+        	HomeButton.click();
+        }else {
+        	System.out.println("Without login data is appeared");
+
+        }
+        
+
+        // Scroll again (optional)
+        js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
+        
+        // Scroll slowly
+        for (int i = 0; i < 5; i++) {
+            js.executeScript("window.scrollBy(0, 500);");
+            try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} // pause 1 second
+        }
+
+((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", Postbutton_holder);
+try {
+	Thread.sleep(1500);
+} catch (InterruptedException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
+
+      //  driver.quit();
+        Postbutton_holder.click();
+        
+        
+        
+        By popupLocator = By.className("ant-modal css-tjsggz"); // Replace with actual popup XPath
+
+        
+        
+        
+        boolean isPopupVisible = driver.findElements(popupLocator).size() > 0 
+                                 && driver.findElement(popupLocator).isDisplayed();
+
+        if (isPopupVisible) {
+            System.out.println("Popup is visible.");
+        } else {
+            System.out.println("Popup is NOT visible.");
+        }
+        
+		
+	}
+}
+
+

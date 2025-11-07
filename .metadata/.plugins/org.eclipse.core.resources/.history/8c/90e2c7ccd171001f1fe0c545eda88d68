@@ -1,0 +1,52 @@
+package com.simpleone.Selenium;
+
+import java.awt.Desktop.Action;
+import java.awt.RenderingHints.Key;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Run {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		
+		//System.setProperty("webdriver.chrome.driver", "c");
+		
+		WebDriver driver = new ChromeDriver();
+		
+		//Actions act= new Actions(driver);
+		
+		driver.get("https://www.google.co.in/");
+		
+		Actions act= new Actions(driver);
+		
+		
+
+		
+		
+		driver.findElement(By.name("q")).sendKeys("hi");
+		
+	WebElement EL= 	driver.findElement(By.linkText("hianime"));
+	
+	act.moveToElement(EL).click();
+		//driver.findElement(By.cssSelector(".MV3Tnb")).click();
+		
+
+		//tagname[@attriute='value']
+		
+		//tagname[attriute='value']
+		
+	//.q
+				
+		
+		
+		
+
+	}
+
+}

@@ -1,0 +1,40 @@
+package Sandhai;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.decorators.WebDriverDecorator;
+
+public class sandhaiopen {
+	
+	
+	public static void main(String[]args) {
+		
+		ChromeDriver driver = new  ChromeDriver();
+		
+		driver.manage().window().fullscreen();
+		
+		driver.get("https://sandhai.skyraan.net/");
+		
+        WebElement wishlist = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[2]"));
+        WebElement Chat = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[3]"));
+        WebElement Notification = driver.findElement(By.xpath("//*[@id=\"root\"]/nav/div[2]/div[4]"));
+        
+        wishlist.click();
+        
+        String Nodata_in_favorite ="No items in your wishlist yet. Start exploring and add your favorites!";
+        
+        WebElement message = driver.findElement(By.xpath("//*[@id=\"root\"]/div[3]/div/p"));
+        
+        String favmessage =message.getText();
+        if(favmessage.contentEquals(Nodata_in_favorite)) {
+        	
+        	Chat.click();
+        	
+        }else {
+        	
+        	
+        }
+		
+	}
+}

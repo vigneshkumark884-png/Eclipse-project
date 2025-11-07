@@ -1,0 +1,23 @@
+package com.iconfinder.testcases;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import com.iconfinder.utility.Browserfactory;
+
+public class Clickadropdown_and_Download_a_image extends  Browserfactory {
+	
+	
+
+
+public void test(WebDriver driver) {
+	System.out.println("Did i come here");
+	
+	WebElement clickdrop=driver.findElement(By.id("dropdownMenuButton1"));
+	
+	clickdrop.click();
+	
+}
+
+}
